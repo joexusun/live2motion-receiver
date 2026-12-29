@@ -12,6 +12,32 @@ connect to the internet, has no account, and collects nothing.
 > kind. You use it at your own risk. See [LICENSE](LICENSE). It is not part of
 > the Live2Motion app.
 
+## Download and first run
+
+Ready-made executables are attached to each
+[release](https://github.com/joexusun/live2motion-receiver/releases), with a
+`SHA256SUMS.txt` file to check the download against. You can also build them
+yourself; see [Build](#build).
+
+**The executables are not code-signed or notarized.** macOS and Windows warn
+about, or block, an unsigned program downloaded from the internet. Whether to
+run it is your decision: the source is here to read and to build.
+
+- **macOS**: unzip the download, then in Terminal:
+
+  ```bash
+  cd ~/Downloads
+  xattr -d com.apple.quarantine live2motion-receiver-mac
+  ./live2motion-receiver-mac
+  ```
+
+  Without the `xattr` step, macOS refuses to open the program. You can instead
+  try to open it once, then allow it under System Settings > Privacy &
+  Security > Open Anyway.
+- **Windows**: double-click the `.exe`. If Microsoft Defender SmartScreen
+  appears, choose More info > Run anyway. Use the `x64` file on most PCs and
+  the `arm64` file on ARM devices.
+
 ## Use
 
 1. Start the program. A window shows the computer's address, the port, and a
@@ -147,10 +173,7 @@ go test ./...
 ```
 
 `build.sh` writes a universal macOS executable and Windows executables for x64
-and ARM64 into `dist/`.
-
-The executables are not code-signed. macOS and Windows show a warning the
-first time an unsigned program downloaded from the internet is opened.
+and ARM64 into `dist/`, plus a zip of the macOS executable and `SHA256SUMS.txt`.
 
 Set the environment variable `L2M_DEBUG=1` to log discovery traffic.
 

@@ -13,4 +13,7 @@ rm dist/mac-arm64 dist/mac-amd64
 GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build "${flags[@]}" -o dist/live2motion-receiver-windows-x64.exe .
 GOOS=windows GOARCH=arm64 CGO_ENABLED=0 go build "${flags[@]}" -o dist/live2motion-receiver-windows-arm64.exe .
 
+(cd dist && zip -q live2motion-receiver-mac.zip live2motion-receiver-mac \
+  && shasum -a 256 live2motion-receiver-mac.zip live2motion-receiver-windows-*.exe > SHA256SUMS.txt)
+
 ls -lh dist
